@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SYDE 671 Assignment 5: Lucas–Kanade and Horn–Schunck optical flow settings, twelve result plots, and observations on one page.">
+  <meta name="theme-color" content="#171717">
+  <title>Optical flow | Ke Yang · SYDE 671</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171717'/%3E%3Cpath d='M14 16h36v9H37v25H27V25H14z' fill='%23fbd54b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=assignment5-insets1">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="shell masthead">
+      <a class="wordmark" href="#top">TRACK<span>THE WORLD</span></a>
+      <div class="course">UNIVERSITY OF WATERLOO<span>SYDE 671 · Computational vision</span></div>
+    </div>
+  </header>
+  <nav aria-label="Assignment sections">
+    <div class="shell nav-inner">
+      <span class="assignment">ASSIGNMENT 05</span>
+      <div class="nav-links"><a href="#part-a">Part A</a><a href="#part-b">Part B</a><a href="#a-results">LK plots</a><a href="#b-results">HS plots</a></div>
+    </div>
+  </nav>
+  <main class="shell" id="main">
+    <div class="title-block" id="top">
+      <h1>Optical <em>flow</em></h1>
+      <p class="page-meta"><strong>Ke Yang</strong> · SYDE 671 · Assignment 5</p>
+    </div>
+    <article class="assignment-part" id="part-a" aria-labelledby="a-part-title">
+    <div class="part-title" id="a-top">
+      <span class="part-label">PART A</span>
+      <h2 id="a-part-title">Single-scale <em>Lucas–Kanade</em></h2>
+      <div class="title-meta"><span><strong>Ke Yang</strong> · SYDE 671 · Assignment 5, Part A</span><a href="downloads/optical_flow.py" download>Python code</a></div>
+    </div>
+
+    <section class="study" id="a-settings" aria-labelledby="a-settings-title">
+      <h3 id="a-settings-title">Implementation settings</h3>
+      <table class="settings-table">
+        <tbody>
+          <tr><th scope="row">Input intensities</th><td>I first convert the images to grayscale and scale them to [0, 1]. I divide by the maximum in the file header, which is 65535 for the 16-bit corridor images.</td></tr>
+          <tr><th scope="row">Presmoothing</th><td>I use Gaussian smoothing with σ = 1.0 before calculating the gradients to reduce the influence of noise.</td></tr>
+          <tr><th scope="row">Image derivatives</th><td>I calculate centered spatial differences on the average of the two smoothed frames. The temporal difference is I<sub>t</sub> = I<sub>2</sub> − I<sub>1</sub>, using the smoothed frames.</td></tr>
+          <tr><th scope="row">Validity threshold</th><td>I use τ = 0.01 on the <strong>summed</strong> gradient products. I skip a position if the smallest eigenvalue is below this value or the matrix is numerically singular.</td></tr>
+          <tr><th scope="row">Boundary handling</th><td>I leave out positions where the full window and one extra derivative pixel do not fit inside the image. Invalid flow is saved as NaN.</td></tr>
+          <tr><th scope="row">Quiver display</th><td>I enlarge the arrows 4× so the small movements are easier to see. Positive u points right and positive v points down. The values are in pixels per frame.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="study" id="a-results" aria-labelledby="a-results-title">
+      <h3 id="a-results-title">Results and observations</h3>
+      <article class="dataset-result" aria-labelledby="a-synth-title">
+        <div class="dataset-heading"><h4 id="a-synth-title">Synthetic texture</h4><p>synth_000.pgm / synth_001.pgm</p></div>
+        <div class="result-grid">
+          <figure><a href="results/synth_9x9.svg" aria-label="Open full synthetic texture flow plot, 9 by 9 window"><img src="results/synth_9x9.svg" alt="Synthetic texture: Lucas–Kanade quiver plot with a 9 by 9 window" width="800" height="880"></a><figcaption>9 × 9 window</figcaption></figure>
+          <figure><a href="results/synth_15x15.svg" aria-label="Open full synthetic texture flow plot, 15 by 15 window"><img src="results/synth_15x15.svg" alt="Synthetic texture: Lucas–Kanade quiver plot with a 15 by 15 window" width="800" height="880"></a><figcaption>15 × 15 window</figcaption></figure>
+        </div>
+        <p class="observation">I observed that most arrows point down and to the left. With the 15×15 window, more arrows appear in areas with weak texture, and the valid pixels increase from 49.0% to 76.6%. This may be because the larger window includes more gradient information. The movement is small, so LK works reasonably well here.</p>
+      </article>
+      <article class="dataset-result" aria-labelledby="a-sphere-title">
+        <div class="dataset-heading"><h4 id="a-sphere-title">Rotating sphere</h4><p>sphere.0.ppm / sphere.1.ppm</p></div>
+        <div class="result-grid">
+          <figure><a href="results/sphere_15x15.svg" aria-label="Open full rotating sphere flow plot, 15 by 15 window"><img src="results/sphere_15x15.svg" alt="Rotating sphere: Lucas–Kanade quiver plot with a 15 by 15 window" width="800" height="880"></a><figcaption>15 × 15 window</figcaption></figure>
+          <figure><a href="results/sphere_21x21.svg" aria-label="Open full rotating sphere flow plot, 21 by 21 window"><img src="results/sphere_21x21.svg" alt="Rotating sphere: Lucas–Kanade quiver plot with a 21 by 21 window" width="800" height="880"></a><figcaption>21 × 21 window</figcaption></figure>
+        </div>
+        <p class="observation">The arrows on the sphere mainly point to the right, while many positions in the background have no arrows. This is because the stripes mostly change in one direction, so they give little information about motion along the stripes. The 21×21 window gives more valid points, but near the sphere’s edge it may include both the sphere and the background.</p>
+      </article>
+      <article class="dataset-result" aria-labelledby="a-corridor-title">
+        <div class="dataset-heading"><h4 id="a-corridor-title">Oxford corridor</h4><p>bt.000.pgm / bt.001.pgm</p></div>
+        <div class="result-grid">
+          <figure><a href="results/corridor_15x15.svg" aria-label="Open full corridor flow plot, 15 by 15 window"><img src="results/corridor_15x15.svg" alt="Oxford corridor: Lucas–Kanade quiver plot with a 15 by 15 window" width="800" height="880"></a><figcaption>15 × 15 window</figcaption></figure>
+          <figure><a href="results/corridor_21x21.svg" aria-label="Open full corridor flow plot, 21 by 21 window"><img src="results/corridor_21x21.svg" alt="Oxford corridor: Lucas–Kanade quiver plot with a 21 by 21 window" width="800" height="880"></a><figcaption>21 × 21 window</figcaption></figure>
+        </div>
+        <p class="observation">The arrows spread out from the corridor center, but some near the walls and floor edges are long and irregular. The movement is larger here (median speed about 3.2 px), and objects at different depths move differently in the image. This may explain the less stable result. A larger window can also combine these different motions.</p>
+      </article>
+    </section>
+
+    <section class="study text-study" id="a-rank" aria-labelledby="a-rank-title">
+      <h3 id="a-rank-title">Why rank 2?</h3>
+      <p>We need two independent constraints to solve for u and v. A flat region has almost no gradient, while a straight edge only gives information about motion across it. The motion along the edge is still unclear, which is the aperture problem. Therefore, AᵀA needs rank 2. I use the smallest eigenvalue to check whether the weaker constraint is strong enough.</p>
+    </section>
+
+    <section class="study text-study" id="a-windows" aria-labelledby="a-windows-title">
+      <h3 id="a-windows-title">Window size tradeoffs</h3>
+      <p>A small window keeps local differences in motion, but noise and weak texture affect it more easily. A larger window uses more pixels and usually gives a more stable result, although it can include two objects moving differently. Also, I use <strong>sums</strong> in AᵀA, so more pixels can pass the same threshold with a larger window. This does not necessarily mean the motion is more accurate.</p>
+    </section>
+    </article>
+
+    <article class="assignment-part" id="part-b" aria-labelledby="b-part-title">
+    <div class="part-title" id="b-top">
+      <span class="part-label">PART B</span>
+      <h2 id="b-part-title">Horn–Schunck <em>optical flow</em></h2>
+      <div class="title-meta"><span><strong>Ke Yang</strong> · SYDE 671 · Assignment 5, Part B</span><div class="source-links"><a href="downloads/horn_schunck.py" download>Python code</a><a href="downloads/part_b_results.zip" download>Results ZIP</a></div></div>
+    </div>
+
+    <section class="study" id="b-settings" aria-labelledby="b-settings-title">
+      <h3 id="b-settings-title">Implementation settings</h3>
+      <table class="settings-table">
+        <tbody>
+          <tr><th scope="row">Input intensities</th><td>I use the same grayscale images as Part A and scale them to [0, 1]. I divide by the maximum in the file header, which is 65535 for the 16-bit corridor images.</td></tr>
+          <tr><th scope="row">Presmoothing</th><td>I use Gaussian smoothing with σ = 1.0 before calculating the gradients.</td></tr>
+          <tr><th scope="row">Image derivatives</th><td>I calculate spatial differences on the average of the two smoothed frames: centered inside the image and one-sided at its edges. The temporal difference is I<sub>t</sub> = I<sub>2</sub> − I<sub>1</sub>, using the smoothed frames.</td></tr>
+          <tr><th scope="row">Smoothness weight</th><td>I start with λ = 150, as suggested in the assignment, and compare it with λ = 0.01. Here, λ directly multiplies the smoothness term; it is not squared.</td></tr>
+          <tr><th scope="row">Numerical solution</th><td>I solve the global linear system using matrix-free preconditioned conjugate gradients (PCG). I use a relative residual tolerance of 10<sup>−6</sup> and a limit of 4000 iterations. All six runs reach this tolerance, taking at most 252 iterations.</td></tr>
+          <tr><th scope="row">Neighbor constraints</th><td>I use horizontal and vertical neighbor differences, counting each edge once. At the image boundary, I only use neighbors inside the image. HS does not use an LK window or a minimum-eigenvalue threshold.</td></tr>
+          <tr><th scope="row">Quiver display</th><td>I enlarge the arrows 4×. Positive u points right and positive v points down. The values are in pixels per frame.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="study" id="b-results" aria-labelledby="b-results-title">
+      <h3 id="b-results-title">Results and observations</h3>
+      <article class="dataset-result" aria-labelledby="b-synth-title">
+        <div class="dataset-heading"><h4 id="b-synth-title">Synthetic texture</h4><p>synth_000.pgm / synth_001.pgm</p></div>
+        <div class="result-grid">
+          <figure><figcaption>λ = 0.01</figcaption><a href="results/hs_synth_lambda0p01_detail.svg" aria-label="Open full synthetic texture Horn–Schunck plot, lambda 0.01"><img src="results/hs_synth_lambda0p01_detail.svg" alt="Synthetic texture: Horn–Schunck quiver plot with lambda 0.01, with a linked local zoom of the highlighted region" width="1160" height="880"></a></figure>
+          <figure><figcaption>λ = 150</figcaption><a href="results/hs_synth_lambda150_detail.svg" aria-label="Open full synthetic texture Horn–Schunck plot, lambda 150"><img src="results/hs_synth_lambda150_detail.svg" alt="Synthetic texture: Horn–Schunck quiver plot with lambda 150, with a linked local zoom of the highlighted region" width="1160" height="880"></a></figure>
+        </div>
+        <p class="observation" data-hs-observation="synth">I observed that the arrows mostly point down and to the left with both settings. With λ = 0.01, their directions and lengths still change across the image. With λ = 150, they become almost the same everywhere. This is because the stronger smoothness term removes more of the local differences in motion.</p>
+      </article>
+      <article class="dataset-result" aria-labelledby="b-sphere-title">
+        <div class="dataset-heading"><h4 id="b-sphere-title">Rotating sphere</h4><p>sphere.0.ppm / sphere.1.ppm</p></div>
+        <div class="result-grid">
+          <figure><figcaption>λ = 0.01</figcaption><a href="results/hs_sphere_lambda0p01_detail.svg" aria-label="Open full rotating sphere Horn–Schunck plot, lambda 0.01"><img src="results/hs_sphere_lambda0p01_detail.svg" alt="Rotating sphere: Horn–Schunck quiver plot with lambda 0.01, with a linked local zoom of the highlighted region" width="1160" height="880"></a></figure>
+          <figure><figcaption>λ = 150</figcaption><a href="results/hs_sphere_lambda150_detail.svg" aria-label="Open full rotating sphere Horn–Schunck plot, lambda 150"><img src="results/hs_sphere_lambda150_detail.svg" alt="Rotating sphere: Horn–Schunck quiver plot with lambda 150, with a linked local zoom of the highlighted region" width="1160" height="880"></a></figure>
+        </div>
+        <p class="observation" data-hs-observation="sphere">With λ = 0.01, the rightward motion on the sphere is easier to see. There are also arrows in the background because HS uses information from neighboring pixels. With λ = 150, the arrows are much shorter and nearly the same across the sphere and background, so the local differences from rotation are mostly lost.</p>
+      </article>
+      <article class="dataset-result" aria-labelledby="b-corridor-title">
+        <div class="dataset-heading"><h4 id="b-corridor-title">Oxford corridor</h4><p>bt.000.pgm / bt.001.pgm</p></div>
+        <div class="result-grid">
+          <figure><figcaption>λ = 0.01</figcaption><a href="results/hs_corridor_lambda0p01_detail.svg" aria-label="Open full corridor Horn–Schunck plot, lambda 0.01"><img src="results/hs_corridor_lambda0p01_detail.svg" alt="Oxford corridor: Horn–Schunck quiver plot with lambda 0.01, with a linked local zoom of the highlighted region" width="1160" height="880"></a></figure>
+          <figure><figcaption>λ = 150</figcaption><a href="results/hs_corridor_lambda150_detail.svg" aria-label="Open full corridor Horn–Schunck plot, lambda 150"><img src="results/hs_corridor_lambda150_detail.svg" alt="Oxford corridor: Horn–Schunck quiver plot with lambda 150, with a linked local zoom of the highlighted region" width="1160" height="880"></a></figure>
+        </div>
+        <p class="observation" data-hs-observation="corridor">With λ = 0.01, the arrows spread out from the corridor center, although some near the floor and walls are still irregular. With λ = 150, the arrows become nearly uniform and no longer show this pattern clearly. The stronger smoothing combines regions at different depths. The larger displacement also makes the small-motion assumption less suitable here.</p>
+      </article>
+    </section>
+
+    <section class="study text-study" id="b-method" aria-labelledby="b-method-title">
+      <h3 id="b-method-title">How does HS estimate the flow?</h3>
+      <p>I minimize the brightness error together with the differences between neighboring flow values. The brightness term follows the image gradients, while the smoothness term connects the estimates across the image. This allows HS to give a value in regions where the image alone gives little information. These values depend on the neighboring motion, so having an arrow everywhere does not mean every estimate is accurate.</p>
+      <div class="energy-equation" role="math" aria-label="Energy equals the sum of squared brightness errors plus lambda times the sum of squared horizontal and vertical neighbor differences for u and v."><span>E = ∑ (I<sub>x</sub>u + I<sub>y</sub>v + I<sub>t</sub>)²</span><span>+ λ ∑ [(Δ<sub>x</sub>u)² + (Δ<sub>y</sub>u)² + (Δ<sub>x</sub>v)² + (Δ<sub>y</sub>v)²]</span></div>
+    </section>
+
+    <section class="study text-study" id="b-smoothness" aria-labelledby="b-smoothness-title">
+      <h3 id="b-smoothness-title">Smoothness weight tradeoffs</h3>
+      <p>A small λ lets the flow follow local image changes more closely, but noise and weak texture can affect the result more easily. A large λ makes neighboring estimates more similar, although it can smooth across objects moving differently. With images scaled to [0, 1], λ = 150 gives very strong smoothing. Both settings still assume small motion and approximately constant brightness. I do not report a ground-truth accuracy score.</p>
+    </section>
+    </article>
+  </main>
+  <footer class="shell footer"><span><strong>Ke Yang</strong> · SYDE 671 · Assignment 5</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

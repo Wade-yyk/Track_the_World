@@ -1,0 +1,1055 @@
+{
+  "algorithm": "Horn\u2013Schunck",
+  "lambdas": [
+    0.01,
+    150.0
+  ],
+  "sigma": 1.0,
+  "tolerance": 1e-06,
+  "max_iterations": 4000,
+  "datasets": [
+    {
+      "id": "synth",
+      "title": "Synthetic texture",
+      "frames": [
+        "synth_000.pgm",
+        "synth_001.pgm"
+      ],
+      "width": 128,
+      "height": 128,
+      "observation": "I observed that the arrows mostly point down and to the left with both settings. With lambda=0.01, their directions and lengths still change across the image. With lambda=150, they become almost the same everywhere. This is because the stronger smoothness term removes more of the local differences in motion."
+    },
+    {
+      "id": "sphere",
+      "title": "Rotating sphere",
+      "frames": [
+        "sphere.0.ppm",
+        "sphere.1.ppm"
+      ],
+      "width": 200,
+      "height": 200,
+      "observation": "With lambda=0.01, the rightward motion on the sphere is easier to see. There are also arrows in the background because HS uses information from neighboring pixels. With lambda=150, the arrows are much shorter and nearly the same across the sphere and background, so the local differences from rotation are mostly lost."
+    },
+    {
+      "id": "corridor",
+      "title": "Oxford corridor",
+      "frames": [
+        "bt.000.pgm",
+        "bt.001.pgm"
+      ],
+      "width": 256,
+      "height": 256,
+      "observation": "With lambda=0.01, the arrows spread out from the corridor center, although some near the floor and walls are still irregular. With lambda=150, the arrows become nearly uniform and no longer show this pattern clearly. The stronger smoothing combines regions at different depths. The larger displacement also makes the small-motion assumption less suitable here."
+    }
+  ],
+  "experiments": [
+    {
+      "id": "hs_synth_lambda0p01",
+      "dataset": "synth",
+      "smoothness": 0.01,
+      "stats": {
+        "valid_count": 16384,
+        "total_pixels": 16384,
+        "eligible_count": 16384,
+        "valid_percent": 100.0,
+        "eligible_percent": 100.0,
+        "median_u": -0.35971340822460274,
+        "median_v": 0.848774750853067,
+        "median_magnitude": 1.0043324162054097,
+        "brightness_rmse": 0.013784378634437926,
+        "unwarped_brightness_rmse": 0.03164288317833783,
+        "neighbor_difference_rms": 0.006916799596913608
+      },
+      "solver": {
+        "width": 128,
+        "height": 128,
+        "smoothness": 0.01,
+        "lambda": 0.01,
+        "sigma": 1.0,
+        "max_iterations": 4000,
+        "tolerance": 1e-06,
+        "iterations": 15,
+        "converged": true,
+        "termination": "tolerance",
+        "relative_residual": 6.681673793939434e-07,
+        "initial_energy": 3.912839976902755,
+        "final_energy": 0.1987542469681247,
+        "data_energy": 0.1676453890286136,
+        "smoothness_energy": 0.031108857939511094,
+        "roughness": 3.1108857939511094,
+        "linear_residual_rmse": 0.003198790789337975,
+        "global_gradient_rank": 2,
+        "total_pixels": 16384,
+        "eligible_pixels": 16384,
+        "valid_pixels": 16384,
+        "valid_fraction": 1.0,
+        "interior_valid_fraction": 1.0,
+        "median_u": -0.35971340822460274,
+        "median_v": 0.848774750853067,
+        "median_magnitude": 1.0043324162054097,
+        "mean_magnitude": 0.9830542763783175,
+        "history": [
+          {
+            "iteration": 0,
+            "relative_residual": 1.0,
+            "energy": 3.912839976902755
+          },
+          {
+            "iteration": 10,
+            "relative_residual": 0.00014414252710823333,
+            "energy": 0.19875427037647012
+          },
+          {
+            "iteration": 15,
+            "relative_residual": 6.681673793939434e-07,
+            "energy": 0.1987542469681247
+          }
+        ],
+        "solver": "matrix-free PCG with mean-tensor Neumann cosine preconditioner"
+      },
+      "plot": "results/hs_synth_lambda0p01.svg",
+      "png": "results/hs_synth_lambda0p01.png",
+      "flow": "results/hs_synth_lambda0p01.json",
+      "npz": "results/hs_synth_lambda0p01.npz"
+    },
+    {
+      "id": "hs_synth_lambda150",
+      "dataset": "synth",
+      "smoothness": 150.0,
+      "stats": {
+        "valid_count": 16384,
+        "total_pixels": 16384,
+        "eligible_count": 16384,
+        "valid_percent": 100.0,
+        "eligible_percent": 100.0,
+        "median_u": -0.3431189067340572,
+        "median_v": 0.8348556172536477,
+        "median_magnitude": 0.9026039770038506,
+        "brightness_rmse": 0.018524446504140403,
+        "unwarped_brightness_rmse": 0.0317325009714283,
+        "neighbor_difference_rms": 1.3426461686237778e-05
+      },
+      "solver": {
+        "width": 128,
+        "height": 128,
+        "smoothness": 150.0,
+        "lambda": 150.0,
+        "sigma": 1.0,
+        "max_iterations": 4000,
+        "tolerance": 1e-06,
+        "iterations": 3,
+        "converged": true,
+        "termination": "tolerance",
+        "relative_residual": 2.034150103329494e-07,
+        "initial_energy": 3.912839976902755,
+        "final_energy": 0.9287983894151971,
+        "data_energy": 0.9270401091778857,
+        "smoothness_energy": 0.0017582802373113907,
+        "roughness": 1.1721868248742605e-05,
+        "linear_residual_rmse": 0.007522103290549081,
+        "global_gradient_rank": 2,
+        "total_pixels": 16384,
+        "eligible_pixels": 16384,
+        "valid_pixels": 16384,
+        "valid_fraction": 1.0,
+        "interior_valid_fraction": 1.0,
+        "median_u": -0.3431189067340572,
+        "median_v": 0.8348556172536477,
+        "median_magnitude": 0.9026039770038506,
+        "mean_magnitude": 0.9025946767264446,
+        "history": [
+          {
+            "iteration": 0,
+            "relative_residual": 1.0,
+            "energy": 3.912839976902755
+          },
+          {
+            "iteration": 3,
+            "relative_residual": 2.034150103329494e-07,
+            "energy": 0.9287983894151971
+          }
+        ],
+        "solver": "matrix-free PCG with mean-tensor Neumann cosine preconditioner"
+      },
+      "plot": "results/hs_synth_lambda150.svg",
+      "png": "results/hs_synth_lambda150.png",
+      "flow": "results/hs_synth_lambda150.json",
+      "npz": "results/hs_synth_lambda150.npz"
+    },
+    {
+      "id": "hs_sphere_lambda0p01",
+      "dataset": "sphere",
+      "smoothness": 0.01,
+      "stats": {
+        "valid_count": 40000,
+        "total_pixels": 40000,
+        "eligible_count": 40000,
+        "valid_percent": 100.0,
+        "eligible_percent": 100.0,
+        "median_u": 0.48956456812126165,
+        "median_v": 0.2503245850979704,
+        "median_magnitude": 0.7130832937238936,
+        "brightness_rmse": 0.006545379881613326,
+        "unwarped_brightness_rmse": 0.013020004568716806,
+        "neighbor_difference_rms": 0.01677209897285366
+      },
+      "solver": {
+        "width": 200,
+        "height": 200,
+        "smoothness": 0.01,
+        "lambda": 0.01,
+        "sigma": 1.0,
+        "max_iterations": 4000,
+        "tolerance": 1e-06,
+        "iterations": 252,
+        "converged": true,
+        "termination": "tolerance",
+        "relative_residual": 7.948551978793672e-07,
+        "initial_energy": 5.722953529932433,
+        "final_energy": 0.7036039435225946,
+        "data_energy": 0.25576908362591805,
+        "smoothness_energy": 0.44783485989667654,
+        "roughness": 44.78348598966765,
+        "linear_residual_rmse": 0.0025286808993322885,
+        "global_gradient_rank": 2,
+        "total_pixels": 40000,
+        "eligible_pixels": 40000,
+        "valid_pixels": 40000,
+        "valid_fraction": 1.0,
+        "interior_valid_fraction": 1.0,
+        "median_u": 0.48956456812126165,
+        "median_v": 0.2503245850979704,
+        "median_magnitude": 0.7130832937238936,
+        "mean_magnitude": 0.7831082193134408,
+        "history": [
+          {
+            "iteration": 0,
+            "relative_residual": 1.0,
+            "energy": 5.722953529932433
+          },
+          {
+            "iteration": 10,
+            "relative_residual": 0.569110533189025,
+            "energy": 1.0600124483097875
+          },
+          {
+            "iteration": 20,
+            "relative_residual": 0.10898261014595682,
+            "energy": 0.7516990922108707
+          },
+          {
+            "iteration": 30,
+            "relative_residual": 0.05995902603512707,
+            "energy": 0.725926871425439
+          },
+          {
+            "iteration": 40,
+            "relative_residual": 0.04801906530760015,
+            "energy": 0.7126109286564846
+          },
+          {
+            "iteration": 50,
+            "relative_residual": 0.03674205958490359,
+            "energy": 0.7068021744951085
+          },
+          {
+            "iteration": 60,
+            "relative_residual": 0.01766194110769018,
+            "energy": 0.7050920376116041
+          },
+          {
+            "iteration": 70,
+            "relative_residual": 0.011488743223018905,
+            "energy": 0.7042189569822417
+          },
+          {
+            "iteration": 80,
+            "relative_residual": 0.008487693930269739,
+            "energy": 0.7039050805031006
+          },
+          {
+            "iteration": 90,
+            "relative_residual": 0.00635088863655822,
+            "energy": 0.7036793577494962
+          },
+          {
+            "iteration": 100,
+            "relative_residual": 0.002551452859773735,
+            "energy": 0.7036171761744945
+          },
+          {
+            "iteration": 110,
+            "relative_residual": 0.001294428738795443,
+            "energy": 0.7036094283878942
+          },
+          {
+            "iteration": 120,
+            "relative_residual": 0.0008618315835676805,
+            "energy": 0.7036057712849635
+          },
+          {
+            "iteration": 130,
+            "relative_residual": 0.00040543425293784985,
+            "energy": 0.703604478769727
+          },
+          {
+            "iteration": 140,
+            "relative_residual": 0.0002226429780059508,
+            "energy": 0.7036041454699002
+          },
+          {
+            "iteration": 150,
+            "relative_residual": 0.00017205260936819746,
+            "energy": 0.7036040428117057
+          },
+          {
+            "iteration": 160,
+            "relative_residual": 0.00010713010491027185,
+            "energy": 0.703604003265456
+          },
+          {
+            "iteration": 170,
+            "relative_residual": 8.401564478475743e-05,
+            "energy": 0.703603970419369
+          },
+          {
+            "iteration": 180,
+            "relative_residual": 6.239487048011114e-05,
+            "energy": 0.7036039523668256
+          },
+          {
+            "iteration": 190,
+            "relative_residual": 3.061794869969521e-05,
+            "energy": 0.7036039457860179
+          },
+          {
+            "iteration": 200,
+            "relative_residual": 2.1464480401078113e-05,
+            "energy": 0.7036039443608939
+          },
+          {
+            "iteration": 210,
+            "relative_residual": 1.1589480692759242e-05,
+            "energy": 0.7036039438599215
+          },
+          {
+            "iteration": 220,
+            "relative_residual": 6.712445326237684e-06,
+            "energy": 0.7036039436167242
+          },
+          {
+            "iteration": 230,
+            "relative_residual": 3.187550815196488e-06,
+            "energy": 0.7036039435520063
+          },
+          {
+            "iteration": 240,
+            "relative_residual": 1.856248584979152e-06,
+            "energy": 0.7036039435301731
+          },
+          {
+            "iteration": 250,
+            "relative_residual": 2.2178605880098867e-06,
+            "energy": 0.7036039435234377
+          },
+          {
+            "iteration": 252,
+            "relative_residual": 7.948551978793672e-07,
+            "energy": 0.7036039435225946
+          }
+        ],
+        "solver": "matrix-free PCG with mean-tensor Neumann cosine preconditioner"
+      },
+      "plot": "results/hs_sphere_lambda0p01.svg",
+      "png": "results/hs_sphere_lambda0p01.png",
+      "flow": "results/hs_sphere_lambda0p01.json",
+      "npz": "results/hs_sphere_lambda0p01.npz"
+    },
+    {
+      "id": "hs_sphere_lambda150",
+      "dataset": "sphere",
+      "smoothness": 150.0,
+      "stats": {
+        "valid_count": 40000,
+        "total_pixels": 40000,
+        "eligible_count": 40000,
+        "valid_percent": 100.0,
+        "eligible_percent": 100.0,
+        "median_u": 0.20180323909081194,
+        "median_v": 0.08124741379159836,
+        "median_magnitude": 0.2177219375792569,
+        "brightness_rmse": 0.012951127790223232,
+        "unwarped_brightness_rmse": 0.01302115524679041,
+        "neighbor_difference_rms": 1.8320159095367388e-05
+      },
+      "solver": {
+        "width": 200,
+        "height": 200,
+        "smoothness": 150.0,
+        "lambda": 150.0,
+        "sigma": 1.0,
+        "max_iterations": 4000,
+        "tolerance": 1e-06,
+        "iterations": 5,
+        "converged": true,
+        "termination": "tolerance",
+        "relative_residual": 1.3430391884966698e-07,
+        "initial_energy": 5.722953529932433,
+        "final_energy": 5.0051966044109975,
+        "data_energy": 4.997181802295802,
+        "smoothness_energy": 0.00801480211519619,
+        "roughness": 5.343201410130794e-05,
+        "linear_residual_rmse": 0.011177188602568852,
+        "global_gradient_rank": 2,
+        "total_pixels": 40000,
+        "eligible_pixels": 40000,
+        "valid_pixels": 40000,
+        "valid_fraction": 1.0,
+        "interior_valid_fraction": 1.0,
+        "median_u": 0.20180323909081194,
+        "median_v": 0.08124741379159836,
+        "median_magnitude": 0.2177219375792569,
+        "mean_magnitude": 0.2178712624650534,
+        "history": [
+          {
+            "iteration": 0,
+            "relative_residual": 1.0,
+            "energy": 5.722953529932433
+          },
+          {
+            "iteration": 5,
+            "relative_residual": 1.3430391884966698e-07,
+            "energy": 5.0051966044109975
+          }
+        ],
+        "solver": "matrix-free PCG with mean-tensor Neumann cosine preconditioner"
+      },
+      "plot": "results/hs_sphere_lambda150.svg",
+      "png": "results/hs_sphere_lambda150.png",
+      "flow": "results/hs_sphere_lambda150.json",
+      "npz": "results/hs_sphere_lambda150.npz"
+    },
+    {
+      "id": "hs_corridor_lambda0p01",
+      "dataset": "corridor",
+      "smoothness": 0.01,
+      "stats": {
+        "valid_count": 65536,
+        "total_pixels": 65536,
+        "eligible_count": 65536,
+        "valid_percent": 100.0,
+        "eligible_percent": 100.0,
+        "median_u": 0.46804352165033425,
+        "median_v": 0.782263337710025,
+        "median_magnitude": 2.928851228704766,
+        "brightness_rmse": 0.07101698437085051,
+        "unwarped_brightness_rmse": 0.1425063851310905,
+        "neighbor_difference_rms": 0.15110247702778748
+      },
+      "solver": {
+        "width": 256,
+        "height": 256,
+        "smoothness": 0.01,
+        "lambda": 0.01,
+        "sigma": 1.0,
+        "max_iterations": 4000,
+        "tolerance": 1e-06,
+        "iterations": 116,
+        "converged": true,
+        "termination": "tolerance",
+        "relative_residual": 9.078261585336722e-07,
+        "initial_energy": 1057.5931755957176,
+        "final_energy": 545.9861227502834,
+        "data_energy": 486.3673125481414,
+        "smoothness_energy": 59.618810202141965,
+        "roughness": 5961.881020214197,
+        "linear_residual_rmse": 0.08614740988019953,
+        "global_gradient_rank": 2,
+        "total_pixels": 65536,
+        "eligible_pixels": 65536,
+        "valid_pixels": 65536,
+        "valid_fraction": 1.0,
+        "interior_valid_fraction": 1.0,
+        "median_u": 0.46804352165033425,
+        "median_v": 0.782263337710025,
+        "median_magnitude": 2.928851228704766,
+        "mean_magnitude": 2.995568331633293,
+        "history": [
+          {
+            "iteration": 0,
+            "relative_residual": 1.0,
+            "energy": 1057.5931755957176
+          },
+          {
+            "iteration": 10,
+            "relative_residual": 0.07770774212247245,
+            "energy": 553.9905285098445
+          },
+          {
+            "iteration": 20,
+            "relative_residual": 0.02472967995661226,
+            "energy": 546.8279936016072
+          },
+          {
+            "iteration": 30,
+            "relative_residual": 0.007367742278762501,
+            "energy": 546.0622573251518
+          },
+          {
+            "iteration": 40,
+            "relative_residual": 0.0024036360508819837,
+            "energy": 545.9932450458531
+          },
+          {
+            "iteration": 50,
+            "relative_residual": 0.0008009718049287129,
+            "energy": 545.9869221019386
+          },
+          {
+            "iteration": 60,
+            "relative_residual": 0.0003864031472856254,
+            "energy": 545.9863004138981
+          },
+          {
+            "iteration": 70,
+            "relative_residual": 0.0001330901321543457,
+            "energy": 545.9861436273623
+          },
+          {
+            "iteration": 80,
+            "relative_residual": 4.131655307533333e-05,
+            "energy": 545.986124984471
+          },
+          {
+            "iteration": 90,
+            "relative_residual": 1.5174848979615e-05,
+            "energy": 545.9861230053256
+          },
+          {
+            "iteration": 100,
+            "relative_residual": 3.952731945949545e-06,
+            "energy": 545.9861227674284
+          },
+          {
+            "iteration": 110,
+            "relative_residual": 1.6780808896984584e-06,
+            "energy": 545.9861227528811
+          },
+          {
+            "iteration": 116,
+            "relative_residual": 9.078261585336722e-07,
+            "energy": 545.9861227502834
+          }
+        ],
+        "solver": "matrix-free PCG with mean-tensor Neumann cosine preconditioner"
+      },
+      "plot": "results/hs_corridor_lambda0p01.svg",
+      "png": "results/hs_corridor_lambda0p01.png",
+      "flow": "results/hs_corridor_lambda0p01.json",
+      "npz": "results/hs_corridor_lambda0p01.npz"
+    },
+    {
+      "id": "hs_corridor_lambda150",
+      "dataset": "corridor",
+      "smoothness": 150.0,
+      "stats": {
+        "valid_count": 65536,
+        "total_pixels": 65536,
+        "eligible_count": 65536,
+        "valid_percent": 100.0,
+        "eligible_percent": 100.0,
+        "median_u": -0.5876720302174396,
+        "median_v": 0.2968453959544771,
+        "median_magnitude": 0.6552979560741381,
+        "brightness_rmse": 0.1399257089094354,
+        "unwarped_brightness_rmse": 0.1445825465483263,
+        "neighbor_difference_rms": 0.0004228522981642855
+      },
+      "solver": {
+        "width": 256,
+        "height": 256,
+        "smoothness": 150.0,
+        "lambda": 150.0,
+        "sigma": 1.0,
+        "max_iterations": 4000,
+        "tolerance": 1e-06,
+        "iterations": 5,
+        "converged": true,
+        "termination": "tolerance",
+        "relative_residual": 3.2629101985740914e-07,
+        "initial_energy": 1057.5931755957176,
+        "final_energy": 1031.1465592498196,
+        "data_energy": 1024.1431615902711,
+        "smoothness_energy": 7.003397659548449,
+        "roughness": 0.046689317730323,
+        "linear_residual_rmse": 0.12500873758464964,
+        "global_gradient_rank": 2,
+        "total_pixels": 65536,
+        "eligible_pixels": 65536,
+        "valid_pixels": 65536,
+        "valid_fraction": 1.0,
+        "interior_valid_fraction": 1.0,
+        "median_u": -0.5876720302174396,
+        "median_v": 0.2968453959544771,
+        "median_magnitude": 0.6552979560741381,
+        "mean_magnitude": 0.6613342814592843,
+        "history": [
+          {
+            "iteration": 0,
+            "relative_residual": 1.0,
+            "energy": 1057.5931755957176
+          },
+          {
+            "iteration": 5,
+            "relative_residual": 3.2629101985740914e-07,
+            "energy": 1031.1465592498196
+          }
+        ],
+        "solver": "matrix-free PCG with mean-tensor Neumann cosine preconditioner"
+      },
+      "plot": "results/hs_corridor_lambda150.svg",
+      "png": "results/hs_corridor_lambda150.png",
+      "flow": "results/hs_corridor_lambda150.json",
+      "npz": "results/hs_corridor_lambda150.npz"
+    }
+  ],
+  "insets": {
+    "version": 1,
+    "canvas": {
+      "width": 1160,
+      "height": 880
+    },
+    "scene": {
+      "x": 64,
+      "y": 110,
+      "side": 672
+    },
+    "zoom_pane": {
+      "x": 840,
+      "y": 204,
+      "side": 288
+    },
+    "original_arrow_magnification": 4,
+    "datasets": {
+      "synth": {
+        "target_grid": [
+          63,
+          63
+        ],
+        "source_roi": {
+          "x": 366.85278583506243,
+          "y": 425.51557108260147,
+          "width": 48.0,
+          "height": 48.0
+        },
+        "zoom": 6.0
+      },
+      "sphere": {
+        "target_grid": [
+          166,
+          40
+        ],
+        "source_roi": {
+          "x": 610.8863962559933,
+          "y": 230.0612733725658,
+          "width": 24.0,
+          "height": 24.0
+        },
+        "zoom": 12.0
+      },
+      "corridor": {
+        "target_grid": [
+          126,
+          126
+        ],
+        "source_roi": {
+          "x": 382.04571060653745,
+          "y": 434.8309546477137,
+          "width": 24.0,
+          "height": 24.0
+        },
+        "zoom": 12.0
+      }
+    },
+    "experiments": [
+      {
+        "dataset": "synth",
+        "smoothness": 0.01,
+        "source_plot": "results/hs_synth_lambda0p01.svg",
+        "detail_plot": "results/hs_synth_lambda0p01_detail.svg",
+        "target_grid": [
+          63,
+          63
+        ],
+        "target_flow": [
+          -0.35211163513165333,
+          0.8330602316083319
+        ],
+        "source_roi": {
+          "x": 366.85278583506243,
+          "y": 425.51557108260147,
+          "width": 48.0,
+          "height": 48.0
+        },
+        "arrow_geometry": {
+          "tail": [
+            394.75,
+            440.75
+          ],
+          "tip": [
+            387.3556556622353,
+            458.24426486377496
+          ],
+          "points": [
+            [
+              394.75,
+              440.75
+            ],
+            [
+              387.3556556622353,
+              458.24426486377496
+            ],
+            [
+              386.95557167012487,
+              453.260297287711
+            ],
+            [
+              391.2090237116495,
+              455.0581144160161
+            ]
+          ],
+          "bounds": [
+            385.3055716701249,
+            439.1,
+            396.4,
+            459.89426486377494
+          ]
+        },
+        "zoom": 6.0,
+        "transform": [
+          6.0,
+          0.0,
+          0.0,
+          6.0,
+          -1361.1167150103747,
+          -2349.0934264956086
+        ]
+      },
+      {
+        "dataset": "synth",
+        "smoothness": 150.0,
+        "source_plot": "results/hs_synth_lambda150.svg",
+        "detail_plot": "results/hs_synth_lambda150_detail.svg",
+        "target_grid": [
+          63,
+          63
+        ],
+        "target_flow": [
+          -0.3431242936453122,
+          0.8348162935810883
+        ],
+        "source_roi": {
+          "x": 366.85278583506243,
+          "y": 425.51557108260147,
+          "width": 48.0,
+          "height": 48.0
+        },
+        "arrow_geometry": {
+          "tail": [
+            394.75,
+            440.75
+          ],
+          "tip": [
+            387.54438983344846,
+            458.2811421652029
+          ],
+          "points": [
+            [
+              394.75,
+              440.75
+            ],
+            [
+              387.54438983344846,
+              458.2811421652029
+            ],
+            [
+              387.09483865589647,
+              453.3013928001483
+            ],
+            [
+              391.365931940465,
+              455.0568878445421
+            ]
+          ],
+          "bounds": [
+            385.4448386558965,
+            439.1,
+            396.4,
+            459.93114216520286
+          ]
+        },
+        "zoom": 6.0,
+        "transform": [
+          6.0,
+          0.0,
+          0.0,
+          6.0,
+          -1361.1167150103747,
+          -2349.0934264956086
+        ]
+      },
+      {
+        "dataset": "sphere",
+        "smoothness": 0.01,
+        "source_plot": "results/hs_sphere_lambda0p01.svg",
+        "detail_plot": "results/hs_sphere_lambda0p01_detail.svg",
+        "target_grid": [
+          166,
+          40
+        ],
+        "target_flow": [
+          0.0507110465022,
+          -0.44085473610437703
+        ],
+        "source_roi": {
+          "x": 610.8863962559933,
+          "y": 230.0612733725658,
+          "width": 24.0,
+          "height": 24.0
+        },
+        "arrow_geometry": {
+          "tail": [
+            621.76,
+            244.4
+          ],
+          "tip": [
+            622.4415564649895,
+            238.47491234675718
+          ],
+          "points": [
+            [
+              621.76,
+              244.4
+            ],
+            [
+              622.4415564649895,
+              238.47491234675718
+            ],
+            [
+              623.1875972036119,
+              240.42450028353494
+            ],
+            [
+              621.272339739544,
+              240.20419027579345
+            ]
+          ],
+          "bounds": [
+            619.622339739544,
+            236.82491234675717,
+            624.8375972036118,
+            246.05
+          ]
+        },
+        "zoom": 12.0,
+        "transform": [
+          12.0,
+          0.0,
+          0.0,
+          12.0,
+          -6490.63675507192,
+          -2556.73528047079
+        ]
+      },
+      {
+        "dataset": "sphere",
+        "smoothness": 150.0,
+        "source_plot": "results/hs_sphere_lambda150.svg",
+        "detail_plot": "results/hs_sphere_lambda150_detail.svg",
+        "target_grid": [
+          166,
+          40
+        ],
+        "target_flow": [
+          0.20390273604483766,
+          0.07878005388433826
+        ],
+        "source_roi": {
+          "x": 610.8863962559933,
+          "y": 230.0612733725658,
+          "width": 24.0,
+          "height": 24.0
+        },
+        "arrow_geometry": {
+          "tail": [
+            621.76,
+            244.4
+          ],
+          "tip": [
+            624.5004527724426,
+            245.4588039242055
+          ],
+          "points": [
+            [
+              621.76,
+              244.4
+            ],
+            [
+              624.5004527724426,
+              245.4588039242055
+            ],
+            [
+              622.810972659501,
+              245.64763439837444
+            ],
+            [
+              623.3768138293212,
+              244.18309411178694
+            ]
+          ],
+          "bounds": [
+            620.11,
+            242.53309411178694,
+            626.1504527724426,
+            247.29763439837444
+          ]
+        },
+        "zoom": 12.0,
+        "transform": [
+          12.0,
+          0.0,
+          0.0,
+          12.0,
+          -6490.63675507192,
+          -2556.73528047079
+        ]
+      },
+      {
+        "dataset": "corridor",
+        "smoothness": 0.01,
+        "source_plot": "results/hs_corridor_lambda0p01.svg",
+        "detail_plot": "results/hs_corridor_lambda0p01_detail.svg",
+        "target_grid": [
+          126,
+          126
+        ],
+        "target_flow": [
+          0.3964480930922947,
+          1.1582770757549932
+        ],
+        "source_roi": {
+          "x": 382.04571060653745,
+          "y": 434.8309546477137,
+          "width": 24.0,
+          "height": 24.0
+        },
+        "arrow_geometry": {
+          "tail": [
+            394.75,
+            440.75
+          ],
+          "tip": [
+            398.9127049774691,
+            452.91190929542745
+          ],
+          "points": [
+            [
+              394.75,
+              440.75
+            ],
+            [
+              398.9127049774691,
+              452.91190929542745
+            ],
+            [
+              395.65475985784553,
+              449.80905383208756
+            ],
+            [
+              399.5860413710625,
+              448.4634785013249
+            ]
+          ],
+          "bounds": [
+            393.1,
+            439.1,
+            401.23604137106247,
+            454.5619092954274
+          ]
+        },
+        "zoom": 12.0,
+        "transform": [
+          12.0,
+          0.0,
+          0.0,
+          12.0,
+          -3744.54852727845,
+          -5013.971455772565
+        ]
+      },
+      {
+        "dataset": "corridor",
+        "smoothness": 150.0,
+        "source_plot": "results/hs_corridor_lambda150.svg",
+        "detail_plot": "results/hs_corridor_lambda150_detail.svg",
+        "target_grid": [
+          126,
+          126
+        ],
+        "target_flow": [
+          -0.5947257293321483,
+          0.29515501810879935
+        ],
+        "source_roi": {
+          "x": 382.04571060653745,
+          "y": 434.8309546477137,
+          "width": 24.0,
+          "height": 24.0
+        },
+        "arrow_geometry": {
+          "tail": [
+            394.75,
+            440.75
+          ],
+          "tip": [
+            388.5053798420124,
+            443.8491276901424
+          ],
+          "points": [
+            [
+              394.75,
+              440.75
+            ],
+            [
+              388.5053798420124,
+              443.8491276901424
+            ],
+            [
+              389.9431216528214,
+              441.8777365641282
+            ],
+            [
+              390.94490049357756,
+              443.89628144781585
+            ]
+          ],
+          "bounds": [
+            386.85537984201244,
+            439.1,
+            396.4,
+            445.54628144781583
+          ]
+        },
+        "zoom": 12.0,
+        "transform": [
+          12.0,
+          0.0,
+          0.0,
+          12.0,
+          -3744.54852727845,
+          -5013.971455772565
+        ]
+      }
+    ]
+  }
+}

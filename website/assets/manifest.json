@@ -1,0 +1,216 @@
+{
+  "algorithm": "Single-scale Lucas\u2013Kanade",
+  "threshold": 0.01,
+  "sigma": 1.0,
+  "datasets": [
+    {
+      "id": "synth",
+      "title": "Synthetic texture",
+      "width": 128,
+      "height": 128,
+      "frames": [
+        "synth_000.pgm",
+        "synth_001.pgm"
+      ],
+      "windows": [
+        9,
+        15
+      ],
+      "images": [
+        "assets/synth-0.png",
+        "assets/synth-1.png"
+      ],
+      "observation": "I observed that most arrows point down and to the left. With the 15x15 window, more arrows appear in areas with weak texture, and the valid pixels increase from 49.0% to 76.6%. This may be because the larger window includes more gradient information. The movement is small, so LK works reasonably well here."
+    },
+    {
+      "id": "sphere",
+      "title": "Rotating sphere",
+      "width": 200,
+      "height": 200,
+      "frames": [
+        "sphere.0.ppm",
+        "sphere.1.ppm"
+      ],
+      "windows": [
+        15,
+        21
+      ],
+      "images": [
+        "assets/sphere-0.png",
+        "assets/sphere-1.png"
+      ],
+      "observation": "The arrows on the sphere mainly point to the right, while many positions in the background have no arrows. This is because the stripes mostly change in one direction, so they give little information about motion along the stripes. The 21x21 window gives more valid points, but near the sphere's edge it may include both the sphere and the background."
+    },
+    {
+      "id": "corridor",
+      "title": "Oxford corridor",
+      "width": 256,
+      "height": 256,
+      "frames": [
+        "bt.000.pgm",
+        "bt.001.pgm"
+      ],
+      "windows": [
+        15,
+        21
+      ],
+      "images": [
+        "assets/corridor-0.png",
+        "assets/corridor-1.png"
+      ],
+      "observation": "The arrows spread out from the corridor center, but some near the walls and floor edges are long and irregular. The movement is larger here (median speed about 3.2 px), and objects at different depths move differently in the image. This may explain the less stable result. A larger window can also combine these different motions."
+    }
+  ],
+  "experiments": [
+    {
+      "id": "synth-9",
+      "dataset": "synth",
+      "window": [
+        9,
+        9
+      ],
+      "threshold": 0.01,
+      "stats": {
+        "valid_count": 8033,
+        "total_pixels": 16384,
+        "eligible_count": 13924,
+        "valid_percent": 49.029541015625,
+        "eligible_percent": 57.69175524274634,
+        "median_u": -0.3309862571537786,
+        "median_v": 0.847175360148378,
+        "median_magnitude": 0.9926707595084642,
+        "brightness_rmse": 0.013815518298055562,
+        "unwarped_brightness_rmse": 0.032979381316619434
+      },
+      "plot": "results/synth_9x9.svg",
+      "png": "results/synth_9x9.png",
+      "flow": "results/synth_9x9.json",
+      "npz": "results/synth_9x9.npz"
+    },
+    {
+      "id": "synth-15",
+      "dataset": "synth",
+      "window": [
+        15,
+        15
+      ],
+      "threshold": 0.01,
+      "stats": {
+        "valid_count": 12544,
+        "total_pixels": 16384,
+        "eligible_count": 12544,
+        "valid_percent": 76.5625,
+        "eligible_percent": 100.0,
+        "median_u": -0.35431381341853485,
+        "median_v": 0.8393178585290231,
+        "median_magnitude": 0.9804075300771093,
+        "brightness_rmse": 0.01367758468691879,
+        "unwarped_brightness_rmse": 0.031282501008076016
+      },
+      "plot": "results/synth_15x15.svg",
+      "png": "results/synth_15x15.png",
+      "flow": "results/synth_15x15.json",
+      "npz": "results/synth_15x15.npz"
+    },
+    {
+      "id": "sphere-15",
+      "dataset": "sphere",
+      "window": [
+        15,
+        15
+      ],
+      "threshold": 0.01,
+      "stats": {
+        "valid_count": 12052,
+        "total_pixels": 40000,
+        "eligible_count": 33856,
+        "valid_percent": 30.13,
+        "eligible_percent": 35.59782608695652,
+        "median_u": 0.651437848171431,
+        "median_v": 0.059333769856820345,
+        "median_magnitude": 1.036905096283878,
+        "brightness_rmse": 0.01358271764057488,
+        "unwarped_brightness_rmse": 0.021010071151120406
+      },
+      "plot": "results/sphere_15x15.svg",
+      "png": "results/sphere_15x15.png",
+      "flow": "results/sphere_15x15.json",
+      "npz": "results/sphere_15x15.npz"
+    },
+    {
+      "id": "sphere-21",
+      "dataset": "sphere",
+      "window": [
+        21,
+        21
+      ],
+      "threshold": 0.01,
+      "stats": {
+        "valid_count": 16796,
+        "total_pixels": 40000,
+        "eligible_count": 31684,
+        "valid_percent": 41.99,
+        "eligible_percent": 53.010983461684134,
+        "median_u": 0.708674869935161,
+        "median_v": 0.06499065429204834,
+        "median_magnitude": 1.0237261976039602,
+        "brightness_rmse": 0.012568580819428769,
+        "unwarped_brightness_rmse": 0.01996281112890628
+      },
+      "plot": "results/sphere_21x21.svg",
+      "png": "results/sphere_21x21.png",
+      "flow": "results/sphere_21x21.json",
+      "npz": "results/sphere_21x21.npz"
+    },
+    {
+      "id": "corridor-15",
+      "dataset": "corridor",
+      "window": [
+        15,
+        15
+      ],
+      "threshold": 0.01,
+      "stats": {
+        "valid_count": 27576,
+        "total_pixels": 65536,
+        "eligible_count": 57600,
+        "valid_percent": 42.07763671875,
+        "eligible_percent": 47.875,
+        "median_u": 0.3686249205501696,
+        "median_v": 0.5959136080363008,
+        "median_magnitude": 3.224887858229102,
+        "brightness_rmse": 0.0929423330489044,
+        "unwarped_brightness_rmse": 0.16503940080869078
+      },
+      "plot": "results/corridor_15x15.svg",
+      "png": "results/corridor_15x15.png",
+      "flow": "results/corridor_15x15.json",
+      "npz": "results/corridor_15x15.npz"
+    },
+    {
+      "id": "corridor-21",
+      "dataset": "corridor",
+      "window": [
+        21,
+        21
+      ],
+      "threshold": 0.01,
+      "stats": {
+        "valid_count": 37535,
+        "total_pixels": 65536,
+        "eligible_count": 54756,
+        "valid_percent": 57.27386474609375,
+        "eligible_percent": 68.54956534443714,
+        "median_u": 0.43902420439390727,
+        "median_v": 0.7362772493350784,
+        "median_magnitude": 3.2541027597255896,
+        "brightness_rmse": 0.09248922153635886,
+        "unwarped_brightness_rmse": 0.1543868630275758
+      },
+      "plot": "results/corridor_21x21.svg",
+      "png": "results/corridor_21x21.png",
+      "flow": "results/corridor_21x21.json",
+      "npz": "results/corridor_21x21.npz"
+    }
+  ]
+}

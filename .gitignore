@@ -208,6 +208,13 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# Keep generated local submission bundles out of the repository.
+/output/
+
+# Published source and result downloads are part of the static website.
+!/website/downloads/
+!/website/downloads/*
+
 # Ruff stuff:
 .ruff_cache/
 

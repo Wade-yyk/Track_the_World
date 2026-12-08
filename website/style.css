@@ -1,0 +1,713 @@
+:root {
+  --ink: #171717;
+  --muted: #626262;
+  --gold: #fbd54b;
+  --line: #d8d8d5;
+  --soft: #f3f3ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 16px/1.75 Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+a:focus-visible {
+  outline: 3px solid #936900;
+  outline-offset: 4px;
+}
+
+h1, h2, h3, h4, p, figure {
+  margin: 0;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 96px));
+  margin: auto;
+}
+
+.skip {
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  z-index: 20;
+  padding: 12px 18px;
+  background: var(--gold);
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+}
+
+header {
+  color: #fff;
+  background: var(--ink);
+  border-top: 5px solid var(--gold);
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 94px;
+  gap: 24px;
+}
+
+.wordmark {
+  border-left: 5px solid var(--gold);
+  padding-left: 13px;
+  font-size: 29px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.wordmark span {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+}
+
+.course {
+  text-align: right;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.5;
+  letter-spacing: 1px;
+}
+
+.course span {
+  display: block;
+  margin-top: 7px;
+  color: #ccc;
+  font-size: 13px;
+  font-weight: normal;
+  letter-spacing: .2px;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--gold);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  gap: 24px;
+}
+
+.assignment {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: .6px;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+}
+
+.nav-links a {
+  padding: 15px 0 12px;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.7;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  border-color: var(--ink);
+}
+
+.title-block {
+  padding: 38px 0 28px;
+}
+
+h1 {
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 800;
+  line-height: 1.17;
+  letter-spacing: -1.8px;
+}
+
+h1 em,
+.part-title h2 em {
+  background: linear-gradient(transparent 77%, var(--gold) 77%, var(--gold) 94%, transparent 94%);
+  font-style: normal;
+}
+
+
+.page-meta {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.page-meta strong {
+  color: var(--ink);
+}
+
+.part-title {
+  padding: 25px 0 27px;
+  border-top: 1px solid var(--ink);
+}
+
+.part-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.6;
+  letter-spacing: 1.5px;
+}
+
+.part-title h2 {
+  font-size: 35px;
+  font-weight: 800;
+  line-height: 1.17;
+  letter-spacing: -1.3px;
+}
+
+.assignment-part + .assignment-part {
+  margin-top: 15px;
+}
+
+.title-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.title-meta strong {
+  color: var(--ink);
+}
+
+.title-meta a {
+  color: var(--ink);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.source-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 20px;
+}
+
+.study {
+  padding: 28px 0 32px;
+  border-top: 1px solid var(--ink);
+}
+
+.study > h3 {
+  margin-bottom: 21px;
+  font-size: 29px;
+  line-height: 1.2;
+  letter-spacing: -.9px;
+}
+
+.settings-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.settings-table th,
+.settings-table td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.settings-table tr:first-child th,
+.settings-table tr:first-child td {
+  padding-top: 0;
+}
+
+.settings-table tr:last-child th,
+.settings-table tr:last-child td {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.settings-table th {
+  width: 215px;
+  padding-right: 26px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.settings-table td {
+  color: #4c4c4c;
+  line-height: 1.7;
+}
+
+.dataset-result + .dataset-result {
+  margin-top: 28px;
+  padding-top: 27px;
+  border-top: 1px solid var(--line);
+}
+
+.dataset-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.dataset-heading h4 {
+  font-size: 23px;
+  line-height: 1.3;
+  letter-spacing: -.5px;
+}
+
+.dataset-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.result-grid figure {
+  min-width: 0;
+}
+
+.result-grid figure > a {
+  display: block;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.result-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.result-grid figcaption {
+  padding-top: 9px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#part-b .result-grid figcaption {
+  padding: 0 0 9px;
+}
+
+.observation {
+  margin-top: 16px;
+  color: #4c4c4c;
+}
+
+.text-study p {
+  max-width: 1050px;
+  color: #4c4c4c;
+}
+
+.energy-equation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-top: 17px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.energy-equation span {
+  min-width: 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0 28px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer strong {
+  color: var(--ink);
+}
+
+.footer a {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    width: calc(100% - 48px);
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .settings-table th {
+    width: 180px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 116px;
+  }
+
+  .shell {
+    width: calc(100% - 36px);
+  }
+
+  .masthead {
+    min-height: 82px;
+    gap: 15px;
+  }
+
+  .wordmark {
+    font-size: 25px;
+  }
+
+  .wordmark span {
+    font-size: 9px;
+  }
+
+  .course {
+    max-width: 180px;
+    font-size: 10px;
+    letter-spacing: .3px;
+  }
+
+  .course span {
+    font-size: 10px;
+    margin-top: 5px;
+  }
+
+  .nav-inner {
+    display: block;
+    padding-top: 10px;
+  }
+
+  .assignment {
+    display: block;
+    font-size: 12px;
+  }
+
+  .nav-links {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .nav-links a {
+    padding: 9px 0;
+    font-size: 14px;
+  }
+
+  .title-block {
+    padding: 28px 0 23px;
+  }
+
+  h1 {
+    font-size: 34px;
+    letter-spacing: -1.2px;
+  }
+
+  .part-title {
+    padding: 23px 0;
+  }
+
+  .part-title h2 {
+    font-size: 31px;
+    letter-spacing: -1px;
+  }
+
+  .title-meta {
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .title-meta > span {
+    max-width: 220px;
+  }
+
+  .title-meta a {
+    font-size: 14px;
+  }
+
+  .source-links {
+    min-width: 87px;
+    gap: 4px 14px;
+  }
+
+  .study {
+    padding: 24px 0 28px;
+  }
+
+  .study > h3 {
+    margin-bottom: 18px;
+    font-size: 27px;
+  }
+
+  .settings-table th {
+    display: block;
+    width: 100%;
+    padding: 12px 0 3px;
+    border-bottom: 0;
+    font-size: 14px;
+  }
+
+  .settings-table td {
+    display: block;
+    padding: 0 0 12px;
+  }
+
+  .settings-table tr:first-child td {
+    padding-top: 0;
+  }
+
+  .settings-table tr:last-child th {
+    padding-bottom: 3px;
+  }
+
+  .dataset-heading {
+    display: block;
+    margin-bottom: 13px;
+  }
+
+  .dataset-heading p {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .dataset-result + .dataset-result {
+    margin-top: 25px;
+    padding-top: 24px;
+  }
+
+  .observation {
+    margin-top: 15px;
+  }
+
+  .footer {
+    font-size: 12px;
+  }
+
+  .footer > span {
+    max-width: 230px;
+  }
+
+  .footer a {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .shell {
+    width: 100%;
+  }
+
+  nav,
+  .skip,
+  .title-meta a,
+  .footer a {
+    display: none;
+  }
+
+  .masthead {
+    min-height: 60px;
+  }
+
+  .wordmark {
+    font-size: 23px;
+  }
+
+  .course,
+  .course span {
+    font-size: 9px;
+  }
+
+  .title-block {
+    padding: 21px 0;
+  }
+
+  h1 {
+    font-size: 31px;
+    letter-spacing: -1px;
+  }
+
+  .page-meta {
+    font-size: 10px;
+    margin-top: 12px;
+  }
+
+  .part-title {
+    padding: 20px 0;
+    break-after: avoid;
+  }
+
+  .part-label {
+    font-size: 10px;
+    margin-bottom: 5px;
+  }
+
+  .part-title h2 {
+    font-size: 28px;
+    letter-spacing: -.8px;
+  }
+
+  .assignment-part + .assignment-part {
+    margin-top: 0;
+  }
+
+  .title-meta {
+    font-size: 10px;
+    margin-top: 13px;
+  }
+
+  .study {
+    padding: 20px 0;
+  }
+
+  .study > h3 {
+    font-size: 23px;
+    margin-bottom: 17px;
+  }
+
+  .settings-table th {
+    display: table-cell;
+    width: 150px;
+    padding-right: 26px;
+    font-size: 10px;
+  }
+
+  .settings-table th,
+  .settings-table td {
+    display: table-cell;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  #a-results,
+  #b-results,
+  #part-b {
+    break-before: page;
+  }
+
+  .dataset-result {
+    break-inside: avoid;
+  }
+
+  .dataset-result + .dataset-result {
+    padding-top: 20px;
+    margin-top: 20px;
+  }
+
+  .dataset-heading h4 {
+    font-size: 19px;
+  }
+
+  .dataset-heading p,
+  .result-grid figcaption {
+    font-size: 10px;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .observation {
+    margin-top: 12px;
+  }
+
+  .text-study,
+  .footer {
+    break-inside: avoid;
+  }
+
+  .energy-equation {
+    font-size: 12px;
+    margin-top: 12px;
+  }
+
+  .footer {
+    font-size: 9px;
+    padding: 16px 0 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}

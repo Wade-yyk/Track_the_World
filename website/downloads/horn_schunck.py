@@ -1,21 +1,3 @@
-"""Single-scale Horn-Schunck flow for SYDE 671 Assignment 5, Part B.
-
-This implements the quadratic energy printed in the assignment literally::
-
-    E = sum((Ix*u + Iy*v + It)**2)
-        + lambda * sum_edges((delta_u)**2 + (delta_v)**2)
-
-``lambda`` is ``smoothness`` here. It is NOT squared, and the image intensities
-remain in [0, 1]. Each undirected horizontal/vertical edge is counted once.
-The graph Laplacian gives natural/no-flux image boundaries (no padded flow).
-
-The sparse normal equations are solved by matrix-free preconditioned conjugate
-gradients. A cosine-transform preconditioner uses the mean 2-by-2 gradient
-tensor and the EXACT same Neumann Laplacian. NumPy FFTs implement the cosine
-transforms; SciPy and black-box flow solvers are not required. This is a linear
-solver preconditioner, not an image pyramid, warping or motion refinement.
-"""
-
 from __future__ import annotations
 
 import math
@@ -26,7 +8,7 @@ from optical_flow import _gaussian_blur
 
 
 def _laplacian(field: np.ndarray) -> np.ndarray:
-    """Apply D.T @ D for forward x/y differences with natural boundaries."""
+
     result = np.zeros_like(field)
     horizontal = field[:, :-1] - field[:, 1:]
     result[:, :-1] += horizontal
@@ -39,7 +21,7 @@ def _laplacian(field: np.ndarray) -> np.ndarray:
 
 def _apply_operator(flow: np.ndarray, Ix: np.ndarray, Iy: np.ndarray,
                     smoothness: float) -> np.ndarray:
-    """Apply half the energy Hessian, in component-first (2,H,W) ordering."""
+
     projection = Ix * flow[0] + Iy * flow[1]
     return np.stack((Ix * projection + smoothness * _laplacian(flow[0]),
                      Iy * projection + smoothness * _laplacian(flow[1])))
@@ -47,7 +29,7 @@ def _apply_operator(flow: np.ndarray, Ix: np.ndarray, Iy: np.ndarray,
 
 def energy_terms(u: np.ndarray, v: np.ndarray, Ix: np.ndarray, Iy: np.ndarray,
                  It: np.ndarray, smoothness: float) -> dict[str, float]:
-    """Return the literal objective, including weighted and raw smoothness."""
+
     residual = Ix * u + Iy * v + It
     data = float(np.sum(residual * residual))
     roughness = float(np.sum(np.diff(u, axis=0) ** 2)
@@ -60,7 +42,7 @@ def energy_terms(u: np.ndarray, v: np.ndarray, Ix: np.ndarray, Iy: np.ndarray,
 
 
 class _CosineTransform:
-    """Orthonormal 2D DCT-II and its inverse, implemented with NumPy FFTs."""
+
 
     def __init__(self, shape: tuple[int, int]):
         self.shape = shape
@@ -101,7 +83,7 @@ class _CosineTransform:
 
 
 def _preconditioner(Ix: np.ndarray, Iy: np.ndarray, smoothness: float):
-    """Invert mean tensor + lambda*L using the natural Laplacian eigenbasis."""
+
     tensor = np.array([[np.mean(Ix * Ix), np.mean(Ix * Iy)],
                        [np.mean(Ix * Iy), np.mean(Iy * Iy)]])
     eigenvalues, rotation = np.linalg.eigh(tensor)
@@ -110,8 +92,8 @@ def _preconditioner(Ix: np.ndarray, Iy: np.ndarray, smoothness: float):
     laplacian_eigenvalues = ((2 - 2 * np.cos(np.pi * np.arange(height) / height))[:, None]
                              + (2 - 2 * np.cos(np.pi * np.arange(width) / width))[None, :])
     denominators = smoothness * laplacian_eigenvalues[None, :, :] + eigenvalues[:, None, None]
-    # A globally rank-deficient image has a true constant-flow nullspace. Use
-    # its pseudoinverse instead of adding an undocumented ridge to the energy.
+
+
     cutoff = 64 * np.finfo(float).eps * max(float(eigenvalues[-1]), np.finfo(float).tiny)
     inverses = np.divide(1.0, denominators, out=np.zeros_like(denominators),
                          where=denominators > cutoff)
@@ -132,20 +114,7 @@ def _preconditioner(Ix: np.ndarray, Iy: np.ndarray, smoothness: float):
 def full_result(I1: np.ndarray, I2: np.ndarray, smoothness: float = 150.0, *,
                 sigma: float = 1.0, max_iterations: int = 2000,
                 tolerance: float = 1e-6) -> dict:
-    """Return dense Horn-Schunck flow and honest linear-solver diagnostics.
 
-    Images must be normalized grayscale arrays of equal shape, at least 2x2.
-    Derivatives match Part A: Gaussian sigma=1 by default, central differences
-    inside the mean of the smoothed frames and one-sided differences on its
-    outermost rows/columns (NumPy gradient); It=second-first. Positive u is
-    right; positive v is down. No LK texture threshold or integration window
-    is used. Unlike Part A, the outermost pixels participate in the HS solve.
-
-    The stopping criterion is ||b-Ax|| / ||b|| <= tolerance. The final residual
-    is recomputed using the actual operator, not just the CG recurrence. All
-    pixels receive finite estimates; dense coverage does NOT imply motion
-    accuracy or identifiability in flat regions.
-    """
     first, second = np.asarray(I1, dtype=np.float64), np.asarray(I2, dtype=np.float64)
     if first.ndim != 2 or first.shape != second.shape or min(first.shape, default=0) < 2:
         raise ValueError("I1 and I2 must be equal-shaped 2D grayscale images of at least 2x2.")
@@ -194,8 +163,8 @@ def full_result(I1: np.ndarray, I2: np.ndarray, smoothness: float = 150.0, *,
             flow += step * direction
             residual -= step * applied
             relative_residual = float(np.sqrt(np.sum(residual * residual)) / rhs_norm)
-            # Recheck the true residual before claiming convergence, and at
-            # intervals to avoid accumulated recurrence round-off at large λ.
+
+
             restarted = relative_residual <= tolerance or iterations % 50 == 0
             if restarted:
                 residual = rhs - _apply_operator(flow, Ix, Iy, float(smoothness))
@@ -257,7 +226,7 @@ def full_result(I1: np.ndarray, I2: np.ndarray, smoothness: float = 150.0, *,
 def horn_schunck(I1: np.ndarray, I2: np.ndarray, smoothness: float = 150.0, *,
                  sigma: float = 1.0, max_iterations: int = 2000,
                  tolerance: float = 1e-6) -> tuple[np.ndarray, np.ndarray]:
-    """Return the horizontal and vertical dense flow components (u, v)."""
+
     result = full_result(I1, I2, smoothness, sigma=sigma,
                          max_iterations=max_iterations, tolerance=tolerance)
     return result["u"], result["v"]

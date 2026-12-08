@@ -1,5 +1,3 @@
-"""Independent energy, dense-reference and motion tests for Part B."""
-
 import unittest
 
 import numpy as np
@@ -21,7 +19,7 @@ def texture(x, y):
 
 
 def explicit_laplacian(height, width):
-    """Build D.T@D independently by enumerating each undirected grid edge."""
+
     matrix = np.zeros((height * width, height * width))
     for y in range(height):
         for x in range(width):
@@ -35,7 +33,7 @@ def explicit_laplacian(height, width):
 
 
 def literal_energy(flow, Ix, Iy, It, lam):
-    """Plain loops independently encode exactly the assignment's energy."""
+
     u, v = flow
     value = float(np.sum((Ix * u + Iy * v + It) ** 2))
     for y in range(u.shape[0]):
@@ -157,8 +155,8 @@ class HornSchunckBehaviorTests(unittest.TestCase):
         self.assertTrue(result["diagnostics"]["converged"])
 
     def test_larger_lambda_reduces_roughness_while_retaining_literal_energy(self):
-        # Opposite horizontal shifts create a motion boundary, so the
-        # regularization tradeoff is observable rather than a constant flow.
+
+
         dx = np.where(self.x < 36, 0.6, -0.6)
         second = texture(self.x - dx, self.y + 0.1)
         low = full_result(self.first, second, smoothness=0.01)

@@ -1,5 +1,3 @@
-"""Numerical behavior checks, runnable with python -m unittest discover -s tests."""
-
 import io
 import unittest
 
@@ -9,7 +7,7 @@ from optical_flow import full_result, optical_flow, read_pnm
 
 
 def texture(x, y):
-    """Analytic 2D texture permits exact signed subpixel image translation."""
+
     return (0.5 + 0.16 * np.sin(0.34 * x + 0.23 * y)
             + 0.15 * np.cos(0.19 * x - 0.37 * y)
             + 0.12 * np.sin(0.29 * x - 0.17 * y))
@@ -47,7 +45,7 @@ class LucasKanadeTests(unittest.TestCase):
     def test_threshold_uses_summed_structure_tensor(self):
         reference = full_result(self.first, self.first, (9, 9), threshold=0)
         larger = full_result(self.first, self.first, (15, 15), threshold=0)
-        # The sum over a larger nested window cannot decrease either eigenvalue.
+
         interior = np.isfinite(larger["min_eigenvalue"])
         self.assertTrue(np.all(larger["min_eigenvalue"][interior]
                                >= reference["min_eigenvalue"][interior] - 1e-12))
@@ -90,7 +88,7 @@ class PnmTests(unittest.TestCase):
         pixels = np.array([[0, 256], [32768, 16384]], dtype=">u2")
         image = read_pnm(b"P5\n# 16-bit corridor-like test\n2 2\n65535\n" + pixels.tobytes())
         np.testing.assert_allclose(image, pixels.astype(float) / 65535)
-        self.assertLess(float(image.max()), 0.501)  # not renormalized to 1
+        self.assertLess(float(image.max()), 0.501)
 
     def test_pgm_preserves_whitespace_and_hash_as_first_pixel_bytes(self):
         for first in (9, 10, 13, 32, 35):

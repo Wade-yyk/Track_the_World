@@ -1,5 +1,3 @@
-"""Local Part A/Part B viewer with an optional Lucas–Kanade computation API."""
-
 from __future__ import annotations
 
 import argparse

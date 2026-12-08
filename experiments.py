@@ -1,9 +1,3 @@
-"""Reproduce the six Part A experiments directly from the supplied ZIP archives.
-
-No external optical-flow implementation is used. Run ``python experiments.py``
-from any directory; pass --data-dir if the three input ZIPs live elsewhere.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -34,7 +28,7 @@ DATASETS = {
 
 
 def load_pair(dataset: str, data_dir: Path | str = ROOT.parent):
-    """Return two normalized grayscale images and original RGB/gray images."""
+
     spec = DATASETS[dataset]
     buffers = []
     with zipfile.ZipFile(Path(data_dir) / spec["archive"]) as archive:
@@ -61,7 +55,7 @@ def summarize(result, first, second):
     u, v = result["u"], result["v"]
     count = int(valid.sum())
     eligible = int(result["diagnostics"].get("eligible_count", 0))
-    # The eligible count is also recoverable independently from derivative/window borders.
+
     if not eligible:
         eligible = int(result["diagnostics"].get("eligible_pixels", 0))
     stats = {"valid_count": count, "total_pixels": int(valid.size),
@@ -71,7 +65,7 @@ def summarize(result, first, second):
     for name, values in (("median_u", u), ("median_v", v),
                          ("median_magnitude", np.hypot(u, v))):
         stats[name] = float(np.median(values[valid])) if count else None
-    # Diagnostic: bilinear sampling of I2 at (x+u,y+v), not a motion accuracy metric.
+
     yy, xx = np.nonzero(valid)
     qx, qy = xx + u[valid], yy + v[valid]
     inside = (qx >= 0) & (qy >= 0) & (qx < first.shape[1] - 1) & (qy < first.shape[0] - 1)
@@ -111,7 +105,7 @@ def flow_payload(dataset, window, threshold, result, first, second):
 def make_plot(dataset, payload, image_bytes, stem: Path, *, title=None,
               heading="SYDE 671 / PART A / SINGLE-SCALE LK", algorithm="Lucas–Kanade",
               footer_note=None):
-    """Write standalone SVG and PNG quiver plots with identical coordinates."""
+
     from html import escape
     size, xoff, yoff, side = 800, 64, 110, 672
     width, height = payload["width"], payload["height"]
@@ -271,7 +265,7 @@ def generate(data_dir=ROOT.parent):
                 archive.write(file, file.name)
         for file in sorted((ROOT/"tests").glob("test_*.py")):
             archive.write(file,"tests/"+file.name)
-        # Include the runnable viewer source, but never recursively zip the ZIP itself.
+
         for file in sorted(WEB.rglob("*")):
             if file.is_file() and file.suffix not in (".zip", ".tmp"):
                 archive.write(file,"website/"+file.relative_to(WEB).as_posix())

@@ -1,14 +1,3 @@
-"""Single-scale Lucas-Kanade optical flow for SYDE 671, Assignment 5 Part A.
-
-Only NumPy is needed. No optical-flow library, pyramid, warping or iterative
-refinement is used. The local normal matrix contains SUMS, so the assignment's
-minimum-eigenvalue threshold of 0.01 applies to that matrix, not its average.
-
-Coordinates follow image conventions: u is positive right, v positive down,
-and both are measured in pixels from I1 to I2. Invalid flow is represented by
-NaN, rather than an apparently valid zero-motion estimate.
-"""
-
 from __future__ import annotations
 
 import math
@@ -19,13 +8,7 @@ import numpy as np
 
 
 def read_pnm(source: str | Path | bytes | BinaryIO, grayscale: bool = True) -> np.ndarray:
-    """Read binary PGM/PPM (P5/P6), including big-endian 16-bit PGM.
 
-    Values are divided by the header's declared maxval, never the observed
-    image maximum. P6 is converted with Rec. 601 luminance weights unless
-    ``grayscale=False``. Comments and CRLF headers are supported. A byte string
-    is treated as file contents, which also allows reading ZIP entries directly.
-    """
     if isinstance(source, bytes):
         data = source
     elif hasattr(source, "read"):
@@ -66,8 +49,8 @@ def read_pnm(source: str | Path | bytes | BinaryIO, grayscale: bool = True) -> n
         raise ValueError("Invalid PNM dimensions or maxval (must be 1..65535).")
     if position >= len(data) or data[position] not in whitespace:
         raise ValueError("PNM header must end with whitespace.")
-    # Consume exactly the raster separator; pixel bytes can themselves be
-    # whitespace or '#', so lstrip() would silently corrupt some valid images.
+
+
     if data[position:position + 2] == b"\r\n":
         position += 2
     else:
@@ -89,7 +72,7 @@ def read_pnm(source: str | Path | bytes | BinaryIO, grayscale: bool = True) -> n
 
 
 def _gaussian_blur(image: np.ndarray, sigma: float) -> np.ndarray:
-    """Separable Gaussian convolution with reflected image boundaries."""
+
     if sigma == 0:
         return image.copy()
     radius = max(1, int(math.ceil(3 * sigma)))
@@ -111,7 +94,7 @@ def _gaussian_blur(image: np.ndarray, sigma: float) -> np.ndarray:
 
 
 def _window_sum(image: np.ndarray, width: int, height: int) -> np.ndarray:
-    """Return full-window sums at window centers using an integral image."""
+
     integral = np.pad(image.cumsum(axis=0).cumsum(axis=1), ((1, 0), (1, 0)))
     sums = (integral[height:, width:] - integral[:-height, width:]
             - integral[height:, :-width] + integral[:-height, :-width])
@@ -124,19 +107,7 @@ def _window_sum(image: np.ndarray, width: int, height: int) -> np.ndarray:
 
 def full_result(I1: np.ndarray, I2: np.ndarray, windowSize: tuple[int, int] | list[int],
                 threshold: float = 0.01, *, sigma: float = 1.0) -> dict:
-    """Estimate dense single-scale LK flow with a validity mask and diagnostics.
 
-    Inputs must be equal-shaped 2D grayscale arrays normalized to [0, 1].
-    ``windowSize`` is (WIDTH, HEIGHT), with odd sizes >= 3. Each frame receives
-    optional Gaussian presmoothing (sigma=1 pixel by default). Ix and Iy are
-    central differences of the mean of the smoothed frames; It = I2 - I1.
-
-    Every local matrix is formed from the unweighted sum of the gradient
-    products over its window. A pixel is accepted only if its smallest
-    eigenvalue is >= threshold AND its matrix has numerical rank 2. A border
-    of half the window plus one derivative pixel is excluded. min_eigenvalue
-    is NaN outside this eligible interior. No ridge term is added.
-    """
     first, second = np.asarray(I1, dtype=np.float64), np.asarray(I2, dtype=np.float64)
     if first.ndim != 2 or first.shape != second.shape:
         raise ValueError("I1 and I2 must be equal-shaped 2D grayscale images.")
@@ -214,6 +185,6 @@ def full_result(I1: np.ndarray, I2: np.ndarray, windowSize: tuple[int, int] | li
 
 def optical_flow(I1: np.ndarray, I2: np.ndarray, windowSize: tuple[int, int] | list[int],
                  threshold: float = 0.01, *, sigma: float = 1.0) -> tuple[np.ndarray, np.ndarray]:
-    """Assignment interface: return horizontal/vertical flow arrays (u, v)."""
+
     result = full_result(I1, I2, windowSize, threshold, sigma=sigma)
     return result["u"], result["v"]

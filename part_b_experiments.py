@@ -1,9 +1,3 @@
-"""Reproduce Part B: three image pairs, each with lambda=0.01 and lambda=150.
-
-Lambda multiplies the four-neighbor squared-difference term exactly as in the
-assignment. Images stay in [0,1]. No window-size or LK eigenvalue test is used.
-"""
-
 from __future__ import annotations
 
 import argparse

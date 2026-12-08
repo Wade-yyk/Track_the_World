@@ -4,7 +4,6 @@ $projectDirectory = $PSScriptRoot
 $candidates = @()
 $localPython = Join-Path $projectDirectory '.venv\Scripts\python.exe'
 if (Test-Path -LiteralPath $localPython) { $candidates += $localPython }
-# Reuse Codex's already installed NumPy/Pillow runtime on this computer.
 $popplerCommand = Get-Command pdftoppm -ErrorAction SilentlyContinue
 if ($popplerCommand) {
     $dependencyDirectory = $popplerCommand.Source

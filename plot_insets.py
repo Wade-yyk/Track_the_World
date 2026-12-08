@@ -1,15 +1,3 @@
-"""Add honest, spatially enlarged detail views beside the six existing HS SVGs.
-
-The original 800x880 plot is reused without changing its image, arrows, footer
-or legend. A second <use> of that SAME vector artwork is uniformly transformed
-and clipped to a 288px square. Consequently image pixels, arrow shafts, heads
-and stroke widths all enlarge together. There is no separate arrow multiplier.
-
-Both lambda settings use the same sampled grid point, source rectangle and
-zoom for each dataset. This module only reads the existing JSON/SVG artifacts;
-it does not recompute flow or modify the original figures or dense arrays.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -47,7 +35,7 @@ def _number(value):
 
 
 def _namespace_ids(source, prefix):
-    """Keep the reused source artwork's IDs unique within the new document."""
+
     replacements = {element.get("id"): prefix + element.get("id")
                     for element in source.iter() if element.get("id")}
     for element in source.iter():
@@ -65,7 +53,7 @@ def _namespace_ids(source, prefix):
 
 
 def _arrow_geometry(vector, width, height):
-    """Exactly mirror the original make_plot shaft/head geometry (arrows x4)."""
+
     x, y, u, v = map(float, vector[:4])
     px = SCENE["x"] + x * SCENE["side"] / width
     py = SCENE["y"] + y * SCENE["side"] / height
@@ -79,8 +67,8 @@ def _arrow_geometry(vector, width, height):
     points = [(px, py), (qx, qy),
               (qx - head * math.cos(angle - 0.48), qy - head * math.sin(angle - 0.48)),
               (qx - head * math.cos(angle + 0.48), qy - head * math.sin(angle + 0.48))]
-    # The original dark outline has width3.3 and round joins/caps. Include
-    # its full extent, not only the geometric centerlines, in the source ROI.
+
+
     half_stroke = 3.3 / 2
     bounds = [min(p[0] for p in points) - half_stroke,
               min(p[1] for p in points) - half_stroke,
@@ -95,8 +83,8 @@ def _shared_crop(geometries, requested_side):
     top = min(geometry["bounds"][1] for geometry in geometries)
     right = max(geometry["bounds"][2] for geometry in geometries)
     bottom = max(geometry["bounds"][3] for geometry in geometries)
-    # Retain the requested magnification unless an arrow actually needs a
-    # larger field of view. A little margin also protects its round stroke.
+
+
     side = max(float(requested_side), math.ceil((max(right - left, bottom - top) + 4) / 4) * 4)
     x = (left + right - side) / 2
     y = (top + bottom - side) / 2
@@ -160,9 +148,9 @@ def _write_detail(source_path, destination, target, vector, crop, geometry):
     root.append(definitions)
     root.append(_element("use", {"href": "#" + base_id, "data-view": "unchanged-original"}))
 
-    # A dashed, non-arrowed leader is visually distinct from measured motion.
-    # White halos keep both the line and its source rectangle visible on the
-    # original grayscale image without redrawing any original glyphs.
+
+
+
     line = {"x1": _number(crop["x"] + crop["width"]),
             "y1": _number(crop["y"] + crop["height"] / 2),
             "x2": str(PANE["x"]), "y2": str(PANE["y"] + PANE["side"] / 2),
@@ -195,7 +183,7 @@ def _write_detail(source_path, destination, target, vector, crop, geometry):
                                       "font-size": "28"}, text))
     _check_svg(root)
     ET.ElementTree(root).write(destination, encoding="utf-8", xml_declaration=True)
-    # Reparse the delivered file as well, so verification covers serialization.
+
     saved = ET.parse(destination).getroot()
     _check_svg(saved)
     if saved.get("viewBox") != "0 0 1160 880":
@@ -204,7 +192,7 @@ def _write_detail(source_path, destination, target, vector, crop, geometry):
 
 
 def generate_insets(web_dir: str | Path = WEB) -> dict:
-    """Generate all six *_detail.svg artifacts and shared-crop QA metadata."""
+
     web = Path(web_dir)
     results = web / "results"
     assets = web / "assets"
